@@ -2,9 +2,9 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-all_scores = pd.read_csv('Golf/Golf Scores.csv')
+all_scores = pd.read_csv('Golf Scores.csv')
 
-golf_scores = pd.read_csv("Golf/Golf Scores - Copy.csv")
+golf_scores = pd.read_csv("Golf Scores - Copy.csv")
 
 def best_scores(df):
     grouped_view = df.groupby(['Course', 'Player']).agg(

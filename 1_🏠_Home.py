@@ -54,7 +54,9 @@ def best_scores(df):
     par = grouped_view.loc[grouped_view['Player'] == "Par"].set_index('Course')['Lowest Possible']
 
     grouped_view['Difference'] = (grouped_view['Lowest Possible'] - grouped_view['Course'].map(par)).map(lambda x: f"{x:+d}" if x != 0 else "0")
+
+    grouped_view = grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
     
-    return grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
+    return grouped_view[grouped_view['Player'].isin(player)]
 
 st.dataframe(best_scores(lowest_scores), hide_index = True)

@@ -1,8 +1,9 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import numpy as np
 
-golf_scores = pd.read_csv("Golf Scores.csv")
+golf_scores = pd.read_csv(Path(__file__).resolve().parent.parent / "Golf Scores.csv")
 
 def best_scores(df):
     grouped_view = df.groupby(['Course', 'Player']).agg(

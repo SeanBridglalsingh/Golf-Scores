@@ -15,6 +15,14 @@ st.image(
     width = "stretch"
 )
 
+st.sidebar.header("Select Table:")
+selection = st.sidebar.pills(
+    "Select Table:", 
+    ['Latest Scores', 'Lowest Recorded Scores'], 
+    selection_mode = "multi",
+    default = ['Latest Scores', 'Lowest Recorded Scores']
+)
+
 st.sidebar.header("Filter Results:")
 player = st.sidebar.multiselect(
     "Select Player:",
@@ -22,12 +30,7 @@ player = st.sidebar.multiselect(
     default = golf_scores['Player'].unique()
 )      
 
-selection = st.sidebar.pills(
-    "Select Table:", 
-    ['Latest Scores', 'Lowest Recorded Scores'], 
-    selection_mode = "multi",
-    default = ['Latest Scores', 'Lowest Recorded Scores']
-)
+rows = st.sidebar.text_input("Show Top _ Rows":)
 
 if "Latest Scores" in selection:
 
@@ -44,7 +47,9 @@ if "Latest Scores" in selection:
     
     golf_scores = golf_scores[golf_scores['Player'].isin(player)]
     
-    st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
+    golf_scores = st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
+
+    st.dataframe(golf_scores.head(rows))
 
 if "Lowest Recorded Scores" in selection:
     
@@ -73,6 +78,8 @@ if "Lowest Recorded Scores" in selection:
     
         grouped_view = grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
         
-        return grouped_view[grouped_view['Player'].isin(player)]
+        return grouped_view[grouped_view['Player'].isin(player)].head(rows)
     
-    st.dataframe(best_scores(lowest_scores), hide_index = True)
+    lowest_scores = st.dataframe(best_scores(lowest_scores), hide_index = True)
+
+    st.dataframe(lowest_scores.head(rows))

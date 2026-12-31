@@ -10,4 +10,4 @@ st.title("Golf Scores")
 name_input = st.text_input("Please Enter Your Name")
 
 if name_input:
-    st.write("Hello, {name_input}!")
+    st.write(f"Hello, {name_input}!")

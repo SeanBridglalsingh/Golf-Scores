@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 
 golf_scores = pd.read_csv('Golf Scores.csv')
+lowest_scores = golf_scores.copy()
 
 st.set_page_config(
     page_title = "Golf Scores",
@@ -56,4 +57,4 @@ def best_scores(df):
     
     return grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
 
-st.dataframe(best_scores(golf_scores), hide_index = True)
+st.dataframe(best_scores(lowest_scores), hide_index = True)

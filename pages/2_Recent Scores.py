@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 golf_scores = pd.read_csv('Golf Scores.csv')
 

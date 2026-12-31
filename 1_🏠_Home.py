@@ -32,7 +32,7 @@ player = st.sidebar.multiselect(
 
 rows = st.sidebar.text_input(
     "Show Top __ Rows:",
-    7
+    default = 20
 )
 
 if "Latest Scores" in selection:
@@ -81,7 +81,7 @@ if "Lowest Recorded Scores" in selection:
     
         grouped_view = grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
         
-        return grouped_view[grouped_view['Player'].isin(player)].head(rows)
+        return grouped_view[grouped_view['Player'].isin(player)]
     
     lowest_scores = best_scores(lowest_scores)
 

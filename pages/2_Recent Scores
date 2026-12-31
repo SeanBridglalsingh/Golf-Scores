@@ -1,1 +1,8 @@
+import streamlit as st
 
+golf_scores = pd.read_csv("Golf Scores.csv")
+
+st.set_page_config(layout="wide")
+st.title("Recent Scores")
+
+st.dataframe(golf_scores)

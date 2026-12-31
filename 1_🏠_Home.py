@@ -21,19 +21,22 @@ player = st.sidebar.multiselect(
 
 selection = st.sidebar.pills("Select Table:", ['Latest Scores', 'Lowest Recorded Scores'], selection_mode = "multi")
 
-st.title("Latest Scores")
+if "Latest Scores" in selection:
 
-golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], dayfirst = True, errors = 'coerce')
-
-golf_scores.loc[golf_scores['Player'] == 'Par', 'Date'] = pd.Timestamp.today().strftime('%Y-%m-%d')
-
-golf_scores['Date'] = pd.to_datetime(golf_scores['Date']).dt.date
-
-golf_scores = golf_scores[golf_scores['Player'].isin(player)]
-
-st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
+    st.title("Latest Scores")
+    
+    golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], dayfirst = True, errors = 'coerce')
+    
+    golf_scores.loc[golf_scores['Player'] == 'Par', 'Date'] = pd.Timestamp.today().strftime('%Y-%m-%d')
+    
+    golf_scores['Date'] = pd.to_datetime(golf_scores['Date']).dt.date
+    
+    golf_scores = golf_scores[golf_scores['Player'].isin(player)]
+    
+    st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
 
 if "Lowest Recorded Scores" in selection:
+    
     st.set_page_config(layout = "wide")
     st.title("Lowest Recorded Scores")
     

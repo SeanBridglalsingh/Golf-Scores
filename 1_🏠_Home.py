@@ -50,9 +50,9 @@ if "Latest Scores" in selection:
     
     golf_scores = golf_scores[golf_scores['Player'].isin(player)]
     
-    golf_scores = st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
+    golf_scores = golf_scores.sort_values('Date', ascending = False)
 
-    st.dataframe(golf_scores.head(int(rows)))
+    st.dataframe(golf_scores.head(int(rows)), hide_index = True)
 
 if "Lowest Recorded Scores" in selection:
     
@@ -83,6 +83,6 @@ if "Lowest Recorded Scores" in selection:
         
         return grouped_view[grouped_view['Player'].isin(player)].head(rows)
     
-    lowest_scores = st.dataframe(best_scores(lowest_scores), hide_index = True)
+    lowest_scores = best_scores(lowest_scores)
 
-    st.dataframe(lowest_scores.head(int(rows)))
+    st.dataframe(lowest_scores.head(int(rows)), hide_index = True)

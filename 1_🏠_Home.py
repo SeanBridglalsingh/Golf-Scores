@@ -7,7 +7,7 @@ st.set_page_config(
 
 st.title("Golf Scores")
 
-name_input = st.text_input("Please Enter Your Name")
+name_input = st.text_input("Please Enter Your Name", width = 250)
 
 if name_input:
     st.write(f"Hello, {name_input}!")

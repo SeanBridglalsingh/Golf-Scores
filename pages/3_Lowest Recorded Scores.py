@@ -26,7 +26,7 @@ def best_scores(df):
     
     return grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
 
-
+st.set_page_config(layout = "wide")
 st.title("Lowest Recorded Scores")
 
 st.dataframe(best_scores(golf_scores))

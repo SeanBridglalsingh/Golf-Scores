@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
+golf_scores = pd.read_csv('Golf Scores.csv')
+
 st.set_page_config(
     page_title = "Golf Scores",
     page_icon = "⛳"
@@ -14,12 +16,9 @@ player = st.sidebar.multiselect(
     "Select Player:",
     options = golf_scores['Player'].unique(),
     default = golf_scores['Player'].unique()
-)
-                  
+)      
 
 st.title("Latest Scores")
-
-golf_scores = pd.read_csv('Golf Scores.csv')
 
 golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], dayfirst = True, errors = 'coerce')
 

@@ -7,4 +7,4 @@ golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], format = '%d%m%Y')
 
 st.title("Recent Scores")
 
-st.dataframe(golf_scores.sort_values('Date', ascending = False)
+st.dataframe(golf_scores.sort_values('Date', ascending = False))

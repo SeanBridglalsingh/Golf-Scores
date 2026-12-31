@@ -30,7 +30,7 @@ player = st.sidebar.multiselect(
     default = golf_scores['Player'].unique()
 )      
 
-rows = st.sidebar.text_input("Show Top _ Rows":)
+rows = st.sidebar.text_input("Show Top _ Rows:")
 
 if "Latest Scores" in selection:
 

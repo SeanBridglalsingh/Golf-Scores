@@ -29,4 +29,4 @@ def best_scores(df):
 st.set_page_config(layout = "wide")
 st.title("Lowest Recorded Scores")
 
-st.dataframe(best_scores(golf_scores))
+st.dataframe(best_scores(golf_scores), hide_index = True)

@@ -19,6 +19,8 @@ player = st.sidebar.multiselect(
     default = golf_scores['Player'].unique()
 )      
 
+selection = st.sidebar.pills("View", ['Latest Scores', 'Lowest Recorded Scores'], selection_mode = "multi")
+
 st.title("Latest Scores")
 
 golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], dayfirst = True, errors = 'coerce')

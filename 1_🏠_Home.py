@@ -17,6 +17,7 @@ st.image(
 
 st.sidebar.header("Select Table:")
 selection = st.sidebar.pills( 
+    "",
     ['Latest Scores', 'Lowest Recorded Scores'], 
     selection_mode = "multi",
     default = ['Latest Scores', 'Lowest Recorded Scores']

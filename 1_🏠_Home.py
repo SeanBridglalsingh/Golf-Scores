@@ -31,9 +31,12 @@ player = st.sidebar.multiselect(
 )      
 
 rows = st.sidebar.text_input(
-    "Show Top __ Rows:",
+    "Show Top Rows:",
     20
 )
+
+if not rows:
+    rows = 0
 
 if "Latest Scores" in selection:
 

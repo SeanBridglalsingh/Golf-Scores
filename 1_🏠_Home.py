@@ -5,7 +5,7 @@ st.set_page_config(
     page_icon = "⛳"
 )
 
-st.image("golf banner.jpg", width = 1000)
+st.image("golf banner.jpg", width = 1500)
 
 st.title("Golf Scores")
 st.write("\n")

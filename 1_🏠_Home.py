@@ -17,9 +17,10 @@ st.image(
 
 st.sidebar.header("Select Table:")
 selection = st.sidebar.pills( 
-    "",
+    "Select Table:",
     ['Latest Scores', 'Lowest Recorded Scores'], 
     selection_mode = "multi",
+    label_visibility = "collapsed",
     default = ['Latest Scores', 'Lowest Recorded Scores']
 )
 
@@ -32,7 +33,7 @@ player = st.sidebar.multiselect(
 
 rows = st.sidebar.text_input(
     "Show Top Rows:",
-    20
+    15
 )
 
 if not rows:

@@ -52,7 +52,7 @@ if "Latest Scores" in selection:
     
     golf_scores = st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
 
-    st.table(golf_scores.head(rows))
+    st.dataframe(golf_scores.head(int(rows)))
 
 if "Lowest Recorded Scores" in selection:
     
@@ -85,4 +85,4 @@ if "Lowest Recorded Scores" in selection:
     
     lowest_scores = st.dataframe(best_scores(lowest_scores), hide_index = True)
 
-    st.table(lowest_scores.head(rows))
+    st.dataframe(lowest_scores.head(int(rows)))

@@ -2,9 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-all_scores = pd.read_csv('Golf Scores.csv')
-
-golf_scores = pd.read_csv("Golf Scores - Copy.csv")
+golf_scores = pd.read_csv("Golf Scores.csv")
 
 def best_scores(df):
     grouped_view = df.groupby(['Course', 'Player']).agg(
@@ -36,7 +34,7 @@ with st.container(horizontal=True):
     lowest_recorded_scores_button = st.button("Lowest Recorded Scores")
 
 if recent_rounds_button:
-    st.dataframe(all_scores)
+    st.dataframe(golf_scores)
 
 if lowest_recorded_scores_button:
     st.dataframe(best_scores(golf_scores))

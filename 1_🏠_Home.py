@@ -10,7 +10,10 @@ st.set_page_config(
     page_icon = "⛳"
 )
 
-st.image("golf banner.jpg", width = "stretch")
+st.image(
+    "golf banner.jpg", 
+    width = "stretch"
+)
 
 st.sidebar.header("Filter Results:")
 player = st.sidebar.multiselect(
@@ -19,13 +22,21 @@ player = st.sidebar.multiselect(
     default = golf_scores['Player'].unique()
 )      
 
-selection = st.sidebar.pills("Select Table:", ['Latest Scores', 'Lowest Recorded Scores'], selection_mode = "multi")
+selection = st.sidebar.pills(
+    "Select Table:", 
+    ['Latest Scores', 'Lowest Recorded Scores'], 
+    selection_mode = "multi",
+    default = ['Latest Scores', 'Lowest Recorded Scores']
+)
 
 if "Latest Scores" in selection:
 
     st.title("Latest Scores")
     
-    golf_scores['Date'] = pd.to_datetime(golf_scores['Date'], dayfirst = True, errors = 'coerce')
+    golf_scores['Date'] = pd.to_datetime(
+        golf_scores['Date'], 
+        dayfirst = True, 
+        errors = 'coerce')
     
     golf_scores.loc[golf_scores['Player'] == 'Par', 'Date'] = pd.Timestamp.today().strftime('%Y-%m-%d')
     

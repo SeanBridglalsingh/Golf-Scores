@@ -6,4 +6,8 @@ st.set_page_config(
 )
 
 st.title("Golf Scores")
-st.sidebar.success("Select a page above.")
+
+name_input = st.text_input("Please Enter Your Name")
+
+if name_input:
+    st.write("Hello, {name_input}!")

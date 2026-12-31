@@ -6,6 +6,8 @@ st.set_page_config(
 )
 
 st.title("Golf Scores")
+st.write("/n")
+st.write("/n")
 
 name_input = st.text_input("Please Enter Your Name", width = 250)
 

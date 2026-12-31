@@ -19,9 +19,11 @@ golf_scores.loc[golf_scores['Player'] == 'Par', 'Date'] = pd.Timestamp.today().s
 
 golf_scores['Date'] = pd.to_datetime(golf_scores['Date']).dt.date
 
-st.title("Recent Scores")
-
 st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
+
+
+st.set_page_config(layout = "wide")
+st.title("Lowest Recorded Scores")
 
 def best_scores(df):
     grouped_view = df.groupby(['Course', 'Player']).agg(
@@ -44,8 +46,5 @@ def best_scores(df):
     grouped_view['Difference'] = (grouped_view['Lowest Possible'] - grouped_view['Course'].map(par)).map(lambda x: f"{x:+d}" if x != 0 else "0")
     
     return grouped_view[grouped_view['Player'] != '-'].sort_values(['Course', 'Lowest Possible'], ascending = True)
-
-st.set_page_config(layout = "wide")
-st.title("Lowest Recorded Scores")
 
 st.dataframe(best_scores(golf_scores), hide_index = True)

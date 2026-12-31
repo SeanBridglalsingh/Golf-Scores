@@ -26,7 +26,7 @@ golf_scores.loc[golf_scores['Player'] == 'Par', 'Date'] = pd.Timestamp.today().s
 
 golf_scores['Date'] = pd.to_datetime(golf_scores['Date']).dt.date
 
-golf_scores = golf_scores[golf_scores['Player'] == player]
+golf_scores = golf_scores[golf_scores['Player'].isin(player)]
 
 st.dataframe(golf_scores.sort_values('Date', ascending = False), hide_index = True)
 
